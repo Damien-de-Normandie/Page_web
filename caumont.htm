@@ -2,8 +2,7 @@
 <html lang="fr">
     <head>
         <meta charset="utf-8">
-        <title>Famille de Caumont -
-        Damien Rauline</title>
+        <title>Famille de Caumont - Damien Rauline</title>
         <meta name="author" content="Damien Rauline">
         <meta name="description"
         content="Documents et recherches sur la famille de Caumont en Normandie">
@@ -25,24 +24,39 @@
         <link rel="stylesheet" href="css/caumont.css">
     </head>
     <body>
+        <!-- Flèche vers le haut -->
         <a
         href="#top"
         class="retour-haut-page"
         aria-label="Retour en haut de la page">
         ↑
+        Haut de la page
         </a>
-        <header id="top" class="bandeau">
+        <!-- Bandeau -->
+         <header id="top" class="bandeau">
             <h1 class="titre-bandeau">Famille
             de Caumont</h1>
             <p class="sous-titre-bandeau">
                 Documents, archives et recherches g&eacute;n&eacute;alogiques
             </p>
         </header>
-        <main>
-            <p class="retour-haut">
-                <a href="geneal.html">← Retour à la généalogie normande</a>
-            </p>
-            <section class="bloc introduction" aria-labelledby="presentation">
+    <main>
+    <!-- Fil d'Ariane -->
+    <nav class="fil-ariane" aria-label="Fil d’Ariane">
+    <ol>
+        <li>
+            <a href="index.html">Accueil</a>
+        </li>
+        <li>
+            <a href="geneal.html">Généalogie normande</a>
+        </li>
+        <li aria-current="page">
+            Famille de Caumont
+        </li>
+    </ol>
+    </nav>
+            <!-- introduction -->
+             <section class="bloc introduction" aria-labelledby="presentation">
                 <h2 id="presentation" class="visually-hidden">Pr&eacute;sentation</h2>
                 <img src="Images/Caumont_blason.png"
                 alt="Blason de la famille de Caumont" class="blason">
@@ -63,25 +77,21 @@
                     recherches.
                 </p>
             </section>
+            <!-- accès rapide -->
             <nav class="bloc" aria-label="Acc&egrave;s rapide aux rubriques">
-                <h2>Acc&egrave;s rapide aux
-                rubriques</h2>
-                <div class="menu-caumont">
-                    <a href="#paroisses">Registres
-                    paroissiaux</a>
-                    <a href="#notariat">Documents
-                    notariaux</a>
-                    <a href="#recherches">Recherches
-                    de noblesse</a>
-                    <a href="#divers">Documents
-                    publi&eacute;s</a>
-                    <a href="#non-publies">Documents
-                    non publi&eacute;s</a>
-                    <a href="#repertoires">R&eacute;pertoires
-                    g&eacute;n&eacute;alogiques</a>
+                <h2>
+                    Acc&egrave;s rapide aux rubriques
+                </h2>
+                <div class="menu-acces-rapide">
+                    <a href="#paroisses">Registres paroissiaux</a>
+                    <a href="#notariat">Documents notariaux</a>
+                    <a href="#recherches">Recherches de noblesse</a>
+                    <a href="#divers">Documents publi&eacute;s</a>
+                    <a href="#non-publies">Documents non publi&eacute;s</a>
+                    <a href="#repertoires">R&eacute;pertoires g&eacute;n&eacute;alogiques</a>
                 </div>
             </nav>
-            <!-- Début de la section suivante -->
+            <!-- Début de la section Registres paroissiaux -->
             <section class="bloc" id="paroisses" aria-labelledby="titre-paroisses">
                 <h2 id="titre-paroisses" class="titre-blason">Registres
                     paroissiaux
@@ -121,6 +131,7 @@
                     </ul>
                 </div>
             </section>
+            <!-- Début de la section Documents notariaux -->
             <section class="bloc" id="notariat" aria-labelledby="titre-notariat">
                 <h2 id="titre-notariat" class="titre-blason">Documents
                     notariaux
@@ -149,6 +160,7 @@
                     </ul>
                 </div>
             </section>
+            <!-- Début de la section Recherches de noblesse -->
             <section class="bloc" id="recherches" aria-labelledby="titre-recherches">
                 <h2 id="titre-recherches" class="titre-blason">Recherches
                     de noblesse
@@ -182,6 +194,7 @@
                     </ul>
                 </div>
             </section>
+            <!-- Début de la section Documents divers publiés-->
             <section class="bloc" id="divers" aria-labelledby="titre-divers">
                 <h2 id="titre-divers" class="titre-blason">Documents
                     divers publi&eacute;s
@@ -295,6 +308,7 @@
                     </ul>
                 </div>
             </section>
+            <!-- Début de la section Documents non publiés -->
             <section class="bloc" id="non-publies" aria-labelledby="titre-non-publies">
                 <h2 id="titre-non-publies" class="titre-blason">Documents
                     divers non publi&eacute;s
@@ -333,6 +347,7 @@
                     </ul>
                 </div>
             </section>
+            <!-- Début de la section R&eacute;pertoires g&eacute;n&eacute;alogiques -->
             <section class="bloc" id="repertoires" aria-labelledby="titre-repertoires">
                 <h2 id="titre-repertoires" class="titre-blason">R&eacute;pertoires
                     g&eacute;n&eacute;alogiques
@@ -361,14 +376,17 @@
                 </div>
             </section>
         </main>
+        <!-- Début du pied de page -->
         <footer class="pied-page">
-            <p class="date-maj">Derni&egrave;re
-                mise &agrave; jour : 28 novembre 2026
-            </p>
-            <p>
-                <a class="bouton-retour" href="geneal.html">&larr; Retour &agrave; la
-                g&eacute;n&eacute;alogie normande</a>
-            </p>
+        <p class="date-maj">
+            Dernière mise à jour :
+            <time datetime="2026-11-29">
+            29 novembre 2026
+            </time>
+        </p>
+         <p>
+            <a class="bouton-retour" href="geneal.html">&larr; Retour à la généalogie normande</a>
+        </p>
             <p class="signature-site">
                 Site r&eacute;alis&eacute; et maintenu par Damien Rauline
             </p>

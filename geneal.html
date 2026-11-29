@@ -25,13 +25,15 @@
     <link rel="stylesheet" href="css/geneal.css">
 </head>
 <body>
-    <a
+    <!-- Flèche vers le haut -->
+     <a
         href="#top"
         class="retour-haut-page"
         aria-label="Retour en haut de la page">
         ↑
+        Haut de la page
     </a>
-
+    <!-- Bandeau -->
     <header id="top" class="bandeau">
         <h1 class="titre-bandeau">
             G&eacute;n&eacute;alogie normande
@@ -40,8 +42,12 @@
             Ascendance manchoise et familles de la r&eacute;gion de Saint-L&ocirc;
         </p>
     </header>
-
     <main>
+         <!-- retour à la page précédente -->
+             <p class="retour-haut">
+                <a href="index.htm">← Retour à la page principale</a>
+            </p>
+        <!-- introduction -->
         <section class="bloc">
             <h2>Présentation</h2>
             <p>
@@ -50,7 +56,7 @@
                 mais certaines branches proviennent également du Calvados et de l'Orne.
             </p>
         </section>
-
+        <!-- accès aux données -->
         <section class="bloc outils">
             <h2>
                 Acc&egrave;s aux donn&eacute;es g&eacute;n&eacute;alogiques
@@ -62,7 +68,7 @@
                 <li><a href="Donnees/ip001.htm">Liste des lieux et des personnes</a></li>
             </ul>
         </section>
-
+        <!-- familles nobles étudiées -->
         <section class="bloc">
             <h2>Familles étudiées</h2>
             <p>
@@ -77,7 +83,6 @@
             <p>
                 Je m'intéresse tout particulièrement aux familles suivantes :
             </p>
-
             <section class="familles" aria-label="Familles étudiées">
                 <article class="famille">
                     <img src="Images/blason_bonde.png" alt="Blason de la Bonde">
@@ -87,25 +92,6 @@
                         </a>
                     </h3>
                 </article>
-
-                <article class="famille">
-                    <img src="Images/Caumont_blason.png" alt="Blason de Caumont">
-                    <h3>
-                        <a href="caumont.htm" title="Consulter la documentation sur la famille de Caumont">
-                            de Caumont
-                        </a>
-                    </h3>
-                </article>
-
-                <article class="famille">
-                    <img src="Images/loucelles_blason.png" alt="Blason de Loucelles">
-                    <h3>
-                        <a href="loucelle.htm" title="Consulter la documentation sur la famille de Loucelles">
-                            de Loucelles
-                        </a>
-                    </h3>
-                </article>
-
                 <article class="famille">
                     <img src="Images/brebeuf.png" alt="Blason de Brébeuf">
                     <h3>
@@ -114,23 +100,6 @@
                         </a>
                     </h3>
                 </article>
-
-                <article class="famille">
-                    <div class="blason-vide" aria-label="Blason non disponible">
-                        ?
-                    </div>
-                    <h3>Cauvelande</h3>
-                </article>
-
-                <article class="famille">
-                    <img src="Images/blason_parfouru.png" alt="Blason de Parfouru">
-                    <h3>
-                        <a href="parfouru.htm" title="Consulter la documentation sur la famille de Parfouru">
-                            de Parfouru
-                        </a>
-                    </h3>
-                </article>
-
                 <article class="famille">
                     <img src="Images/Campion_blason.png" alt="Blason de Campion">
                     <h3>
@@ -139,14 +108,34 @@
                         </a>
                     </h3>
                 </article>
-
                 <article class="famille">
-                    <div class="blason-vide" aria-label="Blason non disponible">
-                        ?
-                    </div>
+                    <img src="Images/Caumont_blason.png" alt="Blason de Caumont">
+                    <h3>
+                        <a href="caumont.htm" title="Consulter la documentation sur la famille de Caumont">
+                            de Caumont
+                        </a>
+                    </h3>
+                </article>
+                <article class="famille">
+                    <img src="Images/blason-garcelles.png" alt="Blason de Garcelles">
                     <h3>de Garcelles</h3>
                 </article>
-
+                <article class="famille">
+                    <img src="Images/loucelles_blason.png" alt="Blason de Loucelles">
+                    <h3>
+                        <a href="loucelle.htm" title="Consulter la documentation sur la famille de Loucelles">
+                            de Loucelles
+                        </a>
+                    </h3>
+                </article>
+                <article class="famille">
+                    <img src="Images/blason_parfouru.png" alt="Blason de Parfouru">
+                    <h3>
+                        <a href="parfouru.htm" title="Consulter la documentation sur la famille de Parfouru">
+                            de Parfouru
+                        </a>
+                    </h3>
+                </article>
                 <article class="famille">
                     <img src="Images/Thiboult.png" alt="Blason Thiboult">
                     <h3>
@@ -157,13 +146,15 @@
                 </article>
             </section>
         </section>
-
         <hr aria-hidden="true">
     </main>
-
+    <!-- Début du pied de page -->
     <footer class="pied-page">
         <p class="date-maj">
-            Derni&egrave;re mise &agrave; jour : 28 novembre 2026
+            Dernière mise à jour :
+            <time datetime="2026-11-29">
+            29 novembre 2026
+            </time>
         </p>
         <p>
             <a class="bouton-retour" href="index.htm">&larr; Retour à l'accueil</a>

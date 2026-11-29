@@ -8,7 +8,7 @@
     --fond-page-sombre: #1f1f1f;
     --fond-bloc-sombre: #2a2a2a;
     --fond-secondaire-sombre: #333333;
-    --separateur: #8b2f2f
+    --separateur: #8b2f2f;
     --ombre-legere: 0 4px 15px rgba(0,0,0,0.08);
     --ombre-forte: 0 8px 25px rgba(0,0,0,0.15);
     --espace-petit: 10px;
@@ -128,15 +128,15 @@ footer {
     margin-bottom: 0;
 }
 .pied-page {
-    margin-top: var(--espace-grand);
-    padding-top: var(--espace-moyen);
+    margin-top: var(--espace-petit);
+    padding-top: var(--espace-petit);
     border-top: 2px solid var(--fond-secondaire);
     text-align: center;
 }
 .date-maj {
     color: #666;
     font-size: 0.95em;
-    margin-bottom: var(--espace-moyen);
+    margin-bottom: var(--espace-petit);
 }
 .bouton-retour {
     display: inline-block;
@@ -158,6 +158,12 @@ footer {
     font-size: 0.85em;
     font-style: italic;
 }
+.liste-liens a {
+    transition: color 0.2s ease;
+}
+.liste-liens a:hover {
+    color: #b8860b;
+}
 .liste-liens {
     background: var(--fond-secondaire);
     border-left: 4px solid var(--bleu-principal);
@@ -169,6 +175,8 @@ footer {
     column-gap: var(--espace-grand);
     margin: 0;
     padding-left: var(--espace-moyen);
+    line-height: 1.8;
+    margin-bottom: 0.2rem;
 }
 .liste-liens li {
     margin-bottom: var(--espace-petit);
@@ -181,10 +189,12 @@ footer {
 /* ===== BLOCS ===== */
 .bloc {
     background: var(--fond-bloc);
+    border: 1px solid #d8dde3;
     border-radius: var(--rayon);
-    padding: var(--espace-moyen);
-    margin-bottom: var(--espace-grand);
-    box-shadow: var(--ombre-legere);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow:
+        0 1px 3px rgba(0,0,0,0.05);
     transition:
         transform 0.25s ease,
         box-shadow 0.25s ease;
@@ -199,23 +209,36 @@ footer {
     padding-bottom: 10px;
 }
 /* ===== MENU D'ACCÈS RAPIDE ===== */
-.menu-caumont {
+.menu-acces-rapide {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 15px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
 }
-.menu-caumont a {
+@media screen and (max-width: 900px) {
+    .menu-acces-rapide {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media screen and (max-width: 700px) {
+    .menu-acces-rapide {
+        grid-template-columns: 1fr;
+    }
+}
+.menu-acces-rapide a {
     display: block;
+    padding: 0.9rem 1rem;
+    background: #f8f8f8;
+    border-left: 4px solid #d4af37;
+    border-radius: 8px;
+    color: var(--bleu-principal);
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+.menu-acces-rapide a:hover {
     background: var(--bleu-principal);
     color: white;
-    text-align: center;
-    padding: 15px;
-    border-radius: var(--rayon);
-    font-weight: bold;
-    text-decoration: none;
-}
-.menu-caumont a:hover {
-    background: var(--bleu-survol);
+    transform: translateX(4px);
 }
 /* ===== BLASON ===== */
 .blason {
@@ -235,15 +258,12 @@ footer {
         height: 240px;
         padding: var(--espace-moyen);
     }
-
     .titre-bandeau {
         font-size: 2em;
     }
-
     .sous-titre-bandeau {
         font-size: 1.1em;
     }
-
     .blason {
         float: none;
         display: block;
@@ -255,6 +275,9 @@ footer {
     justify-content: space-between;
     align-items: center;
     gap: var(--espace-petit);
+    border-bottom: 2px solid #d4af37;
+    padding-bottom: 0.4rem;
+    margin-bottom: 1rem;
 }
 .titre-blason img {
     width: 36px;
@@ -282,4 +305,30 @@ footer {
 .retour-haut a {
     color: var(--bleu-principal);
     font-weight: 600;
+}
+.fil-ariane {
+    max-width: var(--largeur-contenu);
+    margin: 1rem auto 1.5rem auto;
+    padding: 0 1rem;
+    font-size: 0.9rem;
+    color: #666;
+}
+.fil-ariane ol {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.fil-ariane li:not(:last-child)::after {
+    content: "/";
+    margin: 0 0.5rem;
+    color: #999;
+}
+.fil-ariane a {
+    color: #506070;
+    text-decoration: none;
+}
+.fil-ariane a:hover {
+    text-decoration: underline;
 }

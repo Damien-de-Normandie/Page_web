@@ -2,4 +2,4 @@
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', 'GTM-PP8633TG');
+gtag('config', 'G-TRNRZ9SCWF');

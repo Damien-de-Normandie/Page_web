@@ -23,7 +23,9 @@ img {
 }
 /* ===== BANDEAU ===== */
 .bandeau {
-    min-height: 320px;
+    height: 28vh;
+    min-height: 180px;
+    max-height: 240px;
     background-size: cover;
     background-position: center;
     border-radius: var(--rayon);

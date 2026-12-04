@@ -1,12 +1,6 @@
 /* ===== BANDEAU GÉNÉALOGIE ===== */
 .bandeau {
-height: 320px;
-background-image:
-linear-gradient(
-rgba(0, 0, 0, 0.20),
-rgba(0, 0, 0, 0.55)
-),
-url("../Images/bandeau.jpg");
+    background-image: url("../Images/bandeau.jpg");
 }
 .bandeau::after {
     content: "";

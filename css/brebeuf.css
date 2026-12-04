@@ -1,0 +1,16 @@
+/* ===== BANDEAU ===== */
+.bandeau {
+    background-image: url("../Images/bandeau-brebeuf.jpg");
+}
+.bandeau::after {
+    content: "";
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 100px;
+    height: 100px;
+    background-image: url("../Images/brebeuf.png");
+    background-repeat: no-repeat;
+    background-size: contain;
+    opacity: 0.3;
+}

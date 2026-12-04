@@ -67,6 +67,9 @@ a {
     .bloc {
         background: var(--fond-bloc-sombre);
     }
+    .archive-content blockquote {
+        background: var(--fond-secondaire-sombre);
+    }
     .liste-liens,
     .sous-rubrique {
         background: var(--fond-secondaire-sombre);
@@ -331,4 +334,69 @@ footer {
 }
 .fil-ariane a:hover {
     text-decoration: underline;
+}
+.archive-main {
+    max-width: var(--largeur-contenu);
+}
+.archive-banner .titre-bandeau {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--espace-moyen);
+    text-align: center;
+}
+.archive-banner .titre-bandeau img {
+    width: clamp(42px, 8vw, 83px);
+    height: auto;
+    flex: 0 0 auto;
+}
+.archive-content {
+    margin-bottom: var(--espace-grand);
+}
+.archive-content .archive-card {
+    overflow-wrap: anywhere;
+}
+.archive-content .archive-section-title {
+    color: var(--bleu-principal);
+    border-bottom: 2px solid #d4af37;
+    padding-bottom: 0.4rem;
+}
+.archive-content .archive-indent {
+    margin-inline-start: 2.5rem;
+}
+.archive-content .alignement-centre {
+    text-align: center;
+}
+.archive-content .souligne {
+    text-decoration: underline;
+}
+.archive-content .nom-highlight {
+    color: var(--separateur);
+    font-weight: 600;
+}
+.archive-content table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+}
+.archive-content blockquote {
+    margin: 1rem 0;
+    padding: 0.75rem 1rem;
+    border-left: 4px solid var(--bleu-principal);
+    background: var(--fond-secondaire);
+}
+.archive-content .texte-petit {
+    font-size: 0.9em;
+}
+.archive-content .texte-grand {
+    font-size: 1.15em;
+}
+@media screen and (max-width: 700px) {
+    .archive-banner .titre-bandeau {
+        gap: var(--espace-petit);
+    }
+    .archive-content table {
+        font-size: 0.9rem;
+    }
 }

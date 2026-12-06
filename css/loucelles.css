@@ -1,0 +1,17 @@
+/* ===== BANDEAU ===== */
+.bandeau {
+    background-image: url("../Images/bandeau-loucelles.jpg");
+}
+
+.bandeau::after {
+    content: "";
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 100px;
+    height: 100px;
+    background-image: url("../Images/loucelles_blason.png");
+    background-repeat: no-repeat;
+    background-size: contain;
+    opacity: 0.15;
+}

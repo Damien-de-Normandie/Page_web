@@ -24,8 +24,8 @@ img {
 /* ===== BANDEAU ===== */
 .bandeau {
     height: 28vh;
-    min-height: 180px;
-    max-height: 240px;
+    min-height: 160px;
+    max-height: 220px;
     background-size: cover;
     background-position: center;
     border-radius: var(--rayon);
@@ -388,8 +388,9 @@ footer {
     border-left: 4px solid var(--bleu-principal);
     background: var(--fond-secondaire);
 }
-.archive-content .texte-petit {
-    font-size: 0.9em;
+.texte-petit {
+    font-size: 0.9rem;
+    line-height: 1;
 }
 .archive-content .texte-grand {
     font-size: 1.15em;
@@ -401,4 +402,104 @@ footer {
     .archive-content table {
         font-size: 0.9rem;
     }
+}
+.page-a-venir {
+    cursor: help;
+    text-decoration: dotted underline;
+    position: relative;
+}
+
+.page-a-venir:hover::after {
+    content: "Page à venir";
+    position: absolute;
+    left: 50%;
+    top: -2.2em;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    background: #204060;
+    color: #fff;
+    padding: 0.3em 0.6em;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: normal;
+    z-index: 10;
+}
+.nom-highlight {
+color: #8b2f2f;
+font-weight: bold;
+}
+.source-document {
+    background: #faf9f5;
+    border-left: 3px solid #d4af37;
+    padding: 0.75rem 1rem;
+    margin: 1rem 0 1.5rem;
+    font-size: 0.95rem;
+}
+
+.source-document p {
+    margin: 0.35rem 0;
+    font-style: italic;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #444;
+}
+
+.source-label {
+    display: block;
+    min-width: auto;
+    margin-bottom: 0.15rem;
+    color: #204060;
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-style: normal;
+}
+.transcription {
+    white-space: pre-line;
+    margin-left: 1.5rem;
+    font-size: 0.85rem;
+    line-height: 1.25;
+}
+.encart-synthese {
+    margin: 2rem 0;
+    padding: 1.5rem;
+    background: linear-gradient(to right, #faf9f5, #ffffff);
+    border-left: 5px solid #d4af37;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.synthese-titre {
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+    color: #204060;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.bouton-synthese {
+    display: inline-block;
+    margin-top: 0.75rem;
+    padding: 0.8rem 1.4rem;
+    background: #204060;
+    color: white;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.bouton-synthese:hover {
+    background: #2e5f90;
+    color: white;
+    transform: translateY(-2px);
+}
+.illustration-genealogique {
+    text-align: center;
+}
+
+.illustration-genealogique img {
+    max-width: 70%;
+    height: auto;
+    border-radius: 8px;
 }

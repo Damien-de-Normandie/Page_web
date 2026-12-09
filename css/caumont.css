@@ -2,7 +2,6 @@
 .bandeau {
     background-image: url("../Images/bandeau-caumont.jpg");
 }
-
 .bandeau::after {
     content: "";
     position: absolute;

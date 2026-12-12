@@ -2,7 +2,6 @@
 .bandeau {
     background-image: url("../Images/bandeau-loucelles.jpg");
 }
-
 .bandeau::after {
     content: "";
     position: absolute;

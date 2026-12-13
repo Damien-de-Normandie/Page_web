@@ -14,3 +14,22 @@
     background-size: contain;
     opacity: 0.15;
 }
+.illustration-document {
+    margin: 2rem auto;
+    text-align: center;
+}
+
+.image-document {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #d8d8d8;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+.illustration-document figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.95rem;
+    color: #666;
+    font-style: italic;
+}

@@ -33,3 +33,35 @@
     color: #666;
     font-style: italic;
 }
+
+.image-graignes {
+    display: block;
+    max-width: 500px;
+    width: 100%;
+    height: auto;
+    margin: 1rem auto;
+}
+
+.image-graignes2 {
+    display: block;
+    max-width: 700px;
+    width: 100%;
+    height: auto;
+    margin: 1rem auto;
+}
+
+.image-graignes3 {
+    display: block;
+    max-width: 800px;
+    width: 100%;
+    height: auto;
+    margin: 1rem auto;
+}
+
+.image-graignes5 {
+    display: block;
+    max-width: 900px;
+    width: 100%;
+    height: auto;
+    margin: 1rem auto;
+}

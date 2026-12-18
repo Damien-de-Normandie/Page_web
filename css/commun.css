@@ -462,11 +462,14 @@ font-weight: bold;
 }
 .encart-synthese {
     margin: 2rem 0;
-    padding: 1.5rem;
+    padding: 1rem;
     background: linear-gradient(to right, #faf9f5, #ffffff);
     border-left: 5px solid #d4af37;
     border-radius: 12px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.encart-synthese > :first-child {
+    margin-top: 0;
 }
 
 .synthese-titre {

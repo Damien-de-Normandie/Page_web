@@ -1,7 +1,16 @@
-/* ===== BANDEAU ===== */
+/* ==========================================================
+   CAUMONT - STYLES SPECIFIQUES
+   Complements a commun.css
+   ========================================================== */
+
+/* ==========================================================
+   05. BANDEAUX ET TITRES
+   ========================================================== */
+/* Bandeau de la famille de Caumont */
 .bandeau {
     background-image: url("../Images/bandeau-caumont.jpg");
 }
+
 .bandeau::after {
     content: "";
     position: absolute;
@@ -14,6 +23,11 @@
     background-size: contain;
     opacity: 0.15;
 }
+
+/* ==========================================================
+   08. IMAGES, BLASONS ET ILLUSTRATIONS
+   ========================================================== */
+/* Documents illustres */
 .illustration-document {
     margin: 2rem auto;
     text-align: center;
@@ -34,6 +48,7 @@
     font-style: italic;
 }
 
+/* Images de Graignes : dimensions propres a chaque illustration */
 .image-graignes {
     display: block;
     max-width: 400px;
@@ -64,4 +79,75 @@
     width: 100%;
     height: auto;
     margin: 1rem auto;
+}
+/* ==========================================================
+   TABLEAU COMPARATIF DES SIGNATURES
+   ========================================================== */
+
+.tableau-defilant {
+    width: 100%;
+    overflow-x: auto;
+    margin: 1.5rem 0;
+}
+
+.tableau-signatures {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    background: var(--fond-bloc);
+    border: 1px solid var(--bordure-standard);
+}
+
+/* En-têtes des colonnes */
+.tableau-signatures th {
+    background: #f2ede3;
+    color: var(--bleu-principal);
+    font-weight: 600;
+    text-align: center;
+    padding: 0.9rem;
+    border-bottom: 2px solid var(--bleu-principal);
+}
+
+/* Cellules */
+.tableau-signatures td {
+    text-align: center;
+    vertical-align: middle;
+    padding: 1rem 0.75rem;
+    border-bottom: 1px solid var(--bordure-standard);
+}
+
+/* Séparateurs verticaux */
+.tableau-signatures th:not(:last-child),
+.tableau-signatures td:not(:last-child) {
+    border-right: 1px solid #aebdcc;
+}
+
+/* Alternance discrète des lignes */
+.tableau-signatures tbody tr:nth-child(even) {
+    background: var(--fond-secondaire);
+}
+
+/* Colonne des années */
+.tableau-signatures tbody td:first-child {
+    width: 75px;
+    font-weight: 600;
+    color: var(--bleu-principal);
+    background: #faf7f0;
+}
+
+/* Images des signatures */
+.tableau-signatures img {
+    display: block;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    margin: 0.5rem auto;
+}
+
+/* Adaptation aux petits écrans */
+@media (max-width: 700px) {
+    .tableau-signatures th,
+    .tableau-signatures td {
+        padding: 0.6rem;
+    }
 }

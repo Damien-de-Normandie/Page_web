@@ -1,27 +1,138 @@
+/* ==========================================================
+   01. VARIABLES GLOBALES ET IDENTITÉ GRAPHIQUE
+   ========================================================== */
+
+/* Palette et paramètres communs du site */
+
 :root {
+    /* Couleurs principales */
+
     --bleu-principal: #204060;
     --bleu-survol: #2e5f90;
     --bleu-liens: #1f5aa6;
+
+    --or-accent: #d4af37;
+    --or-survol: #b8860b;
+
+    --rouge-accent: #8b2f2f;
+
+    /* Couleurs des textes */
+
+    --texte-principal: #333333;
+    --texte-secondaire: #666666;
+    --texte-discret: #888888;
+    --texte-clair: #ffffff;
+
+    /* Bordures */
+
+    --bordure-standard: #d8dde3;
+    --bordure-document: #d8d4ca;
+
+    /* Polices */
+
+    --police-principale: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+
+    --police-document: Georgia, "Times New Roman", serif;
+
+    --texte-bandeau: #f4f1e8;
+    --texte-document: #444;
+    --texte-fil-ariane: #506070;
+    --texte-separateur: #999;
+
+    /* Fonds */
     --fond-page: #f7f4ee;
     --fond-bloc: #ffffff;
     --fond-secondaire: #faf9f5;
-    --fond-page-sombre: #1f1f1f;
-    --fond-bloc-sombre: #2a2a2a;
-    --fond-secondaire-sombre: #333333;
+    --fond-navigation: #f8f8f8;
+    --fond-transcription: #f8f5ee;
+    --fond-transcription-survol: #eee9df;
+
     --separateur: #8b2f2f;
+    /* Ombres */
     --ombre-legere: 0 4px 15px rgba(0,0,0,0.08);
     --ombre-forte: 0 8px 25px rgba(0,0,0,0.15);
+    --ombre-bloc: 0 1px 3px rgba(0,0,0,0.05);
+    --ombre-bandeau: 0 4px 12px rgba(0, 0, 0, 0.25);
+    --ombre-synthese: 0 2px 8px rgba(0,0,0,0.06);
+    --ombre-texte: 2px 2px 12px rgba(0, 0, 0, 0.9);
+    /* Espacements et dimensions */
     --espace-petit: 10px;
     --espace-moyen: 20px;
     --espace-grand: 30px;
     --rayon: 12px;
+    --rayon-moyen: 8px;
+    --rayon-petit: 4px;
     --largeur-contenu: 1100px;
+    --largeur-blason: 120px;
+
+    /* Transitions */
+    --transition-courte: 0.2s ease;
+    --transition-moyenne: 0.25s ease;
+
+    /* Présentation claire uniquement */
+    color-scheme: light;
+    
+/* Mode sombre en attente
+    --fond-page-sombre: #1f1f1f;
+    --fond-bloc-sombre: #2a2a2a;
+    --fond-secondaire-sombre: #333333;
+ */
 }
-img {
-    max-width: 100%;
-    height: auto;
+
+/* ==========================================================
+   02. RÉINITIALISATION ET STYLES GÉNÉRAUX
+   ========================================================== */
+
+/* Comportement du document */
+
+html { scroll-behavior: smooth; }
+body {
+    font-family: var(--police-principale);
+    background-color: var(--fond-page);
+    color: var(--texte-principal);
+    line-height: 1.65;
 }
-/* ===== BANDEAU ===== */
+img { max-width: 100%; height: auto; }
+
+/* ==========================================================
+   03. TYPOGRAPHIE ET LIENS
+   ========================================================== */
+
+/* Liens généraux */
+
+a {
+    color: var(--bleu-liens);
+    text-decoration: none;
+    transition: color var(--transition-courte);
+}
+a:hover { color: var(--bleu-principal); }
+
+/* Mise en forme du texte */
+
+.texte-petit { font-size: 0.9rem; line-height: 1; }
+.nom-highlight { color: #8b2f2f; font-weight: bold; }
+
+/* ==========================================================
+   04. STRUCTURE GÉNÉRALE DES PAGES
+   ========================================================== */
+
+/* Conteneurs principaux */
+
+main, header, footer {
+    max-width: var(--largeur-contenu);
+    margin: 0 auto;
+    padding-left: var(--espace-moyen);
+    padding-right: var(--espace-moyen);
+}
+.archive-main { max-width: var(--largeur-contenu); }
+.introduction::after { content: ""; display: block; clear: both; }
+
+/* ==========================================================
+   05. BANDEAUX ET TITRES
+   ========================================================== */
+
+/* Bandeau principal */
+
 .bandeau {
     height: 28vh;
     min-height: 160px;
@@ -34,312 +145,27 @@ img {
     justify-content: flex-end;
     padding: var(--espace-grand);
     margin-bottom: var(--espace-grand);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    box-shadow: var(--ombre-bandeau);
     overflow: hidden;
     position: relative;
 }
 .titre-bandeau {
     font-size: 2.8em;
-    color: white;
+    color: var(--texte-clair);
     margin: 0;
-    text-shadow: 2px 2px var(--rayon) rgba(0, 0, 0, 0.9);
+    text-shadow: var(--ombre-texte);
 }
 .sous-titre-bandeau {
-    color: #f4f1e8;
-    font-family: Georgia, serif;
+    color: var(--texte-bandeau);
+    font-family: var(--police-document);
     font-size: 1.3em;
     margin-top: var(--espace-petit);
     margin-bottom: 0;
-    text-shadow: 2px 2px var(--rayon) rgba(0, 0, 0, 0.9);
+    text-shadow: var(--ombre-texte);
 }
-/* ===== LIENS ===== */
-a:hover {
-    color: var(--bleu-principal);
-}
-a {
-    color: var(--bleu-liens);
-    text-decoration: none;
-    transition: color 0.2s ease;
-}
-@media (prefers-color-scheme: dark) {
-    body {
-        background: var(--fond-page-sombre);
-        color: #e5e5e5;
-    }
-    .bloc {
-        background: var(--fond-bloc-sombre);
-    }
-    .archive-content blockquote {
-        background: var(--fond-secondaire-sombre);
-    }
-    .liste-liens,
-    .sous-rubrique {
-        background: var(--fond-secondaire-sombre);
-    }
-}
-html {
-    scroll-behavior: smooth;
-}
-a:focus,
-button:focus {
-    outline: 3px solid var(--bleu-principal);
-    outline-offset: 2px;
-}
-.liste-liens li {
-    margin-bottom: var(--espace-petit);
-    break-inside: avoid;
-}
-.retour-haut-page {
-    position: fixed;
-    bottom: var(--espace-moyen);
-    right: var(--espace-moyen);
-    background: var(--bleu-principal);
-    color: white;
-    padding: var(--espace-petit) 14px;
-    border-radius: 50%;
-    text-decoration: none;
-    z-index: 1000;
-}
-body {
-    font-family:
-        "Segoe UI",
-        "Helvetica Neue",
-        Arial,
-        sans-serif;
-    background-color: var(--fond-page);
-    color: #333333;
-    line-height: 1.7;
-}
-main,
-header,
-footer {
-    max-width: var(--largeur-contenu);
-    margin: 0 auto;
-    padding-left: var(--espace-moyen);
-    padding-right: var(--espace-moyen);
-}
-.sous-rubrique {
-    background: var(--fond-secondaire);
-    border-left: 4px solid var(--bleu-principal);
-    border-radius: var(--rayon);
-    padding: var(--espace-moyen) var(--espace-grand);
-    margin-bottom: var(--espace-grand);
-}
-.sous-rubrique h3 {
-    color: var(--bleu-principal);
-    margin-top: 0;
-}
-.sous-rubrique ul {
-    margin-bottom: 0;
-}
-.pied-page {
-    margin-top: var(--espace-petit);
-    padding-top: var(--espace-petit);
-    border-top: 2px solid var(--fond-secondaire);
-    text-align: center;
-}
-.date-maj {
-    color: #666;
-    font-size: 0.95em;
-    margin-bottom: var(--espace-petit);
-}
-.bouton-retour {
-    display: inline-block;
-    background: var(--bleu-principal);
-    color: white;
-    padding: var(--espace-petit) 24px;
-    border-radius: var(--rayon);
-    font-weight: 600;
-    text-decoration: none;
-    transition: background-color 0.2s ease;
-}
-.bouton-retour:hover {
-    background: var(--bleu-survol);
-    text-decoration: none;
-}
-.signature-site {
-    margin-top: var(--espace-moyen);
-    color: #888;
-    font-size: 0.85em;
-    font-style: italic;
-}
-.liste-liens a {
-    transition: color 0.2s ease;
-}
-.liste-liens a:hover {
-    color: #b8860b;
-}
-.liste-liens {
-    background: var(--fond-secondaire);
-    border-left: 4px solid var(--bleu-principal);
-    padding: var(--espace-moyen);
-    border-radius: var(--rayon);
-}
-.liste-liens ul {
-    columns: 2;
-    column-gap: var(--espace-grand);
-    margin: 0;
-    padding-left: var(--espace-moyen);
-    line-height: 1.8;
-    margin-bottom: 0.2rem;
-}
-.liste-liens li {
-    margin-bottom: var(--espace-petit);
-}
-@media screen and (max-width: 700px) {
-    .liste-liens ul {
-        columns: 1;
-    }
-}
-/* ===== BLOCS ===== */
-.bloc {
-    background: var(--fond-bloc);
-    border: 1px solid #d8dde3;
-    border-radius: var(--rayon);
-    padding: 1.5rem;
-    margin-bottom: 1.5rem;
-    box-shadow:
-        0 1px 3px rgba(0,0,0,0.05);
-    transition:
-        transform 0.25s ease,
-        box-shadow 0.25s ease;
-}
-.bloc:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--ombre-forte);
-}
-.bloc h2 {
-    color: var(--bleu-principal);
-    border-bottom: 2px solid var(--fond-secondaire);
-    padding-bottom: 10px;
-}
-/* ===== MENU D'ACCÈS RAPIDE ===== */
-.menu-acces-rapide {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.75rem;
-}
-@media screen and (max-width: 900px) {
-    .menu-acces-rapide {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-@media screen and (max-width: 700px) {
-    .menu-acces-rapide {
-        grid-template-columns: 1fr;
-    }
-}
-.menu-acces-rapide a {
-    display: block;
-    padding: 0.9rem 1rem;
-    background: #f8f8f8;
-    border-left: 4px solid #d4af37;
-    border-radius: 8px;
-    color: var(--bleu-principal);
-    font-weight: 600;
-    text-decoration: none;
-    transition: all 0.2s ease;
-}
-.menu-acces-rapide a:hover {
-    background: var(--bleu-principal);
-    color: white;
-    transform: translateX(4px);
-}
-/* ===== BLASON ===== */
-.blason {
-    float: right;
-    margin-left: 25px;
-    margin-bottom: 15px;
-    max-width: 120px;
-}
-.introduction::after {
-    content: "";
-    display: block;
-    clear: both;
-}
-/* ===== MOBILE ===== */
-@media screen and (max-width: 700px) {
-    .bandeau {
-        height: 240px;
-        padding: var(--espace-moyen);
-    }
-    .titre-bandeau {
-        font-size: 2em;
-    }
-    .sous-titre-bandeau {
-        font-size: 1.1em;
-    }
-    .blason {
-        float: none;
-        display: block;
-        margin: 0 auto var(--espace-moyen) auto;
-    }
-}
-.titre-blason {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--espace-petit);
-    border-bottom: 2px solid #d4af37;
-    padding-bottom: 0.4rem;
-    margin-bottom: 1rem;
-}
-.titre-blason img {
-    width: 36px;
-    height: auto;
-    opacity: 0.95;
-    transition: transform 0.25s ease;
-}
-.titre-blason:hover img {
-    transform: scale(1.1);
-}
-.visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-}
-.retour-haut {
-    margin-bottom: var(--espace-moyen);
-}
-.retour-haut a {
-    color: var(--bleu-principal);
-    font-weight: 600;
-}
-.fil-ariane {
-    max-width: var(--largeur-contenu);
-    margin: 1rem auto 1.5rem auto;
-    padding: 0 1rem;
-    font-size: 0.9rem;
-    color: #666;
-}
-.fil-ariane ol {
-    display: flex;
-    flex-wrap: wrap;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-.fil-ariane li:not(:last-child)::after {
-    content: "/";
-    margin: 0 0.5rem;
-    color: #999;
-}
-.fil-ariane a {
-    color: #506070;
-    text-decoration: none;
-}
-.fil-ariane a:hover {
-    text-decoration: underline;
-}
-.archive-main {
-    max-width: var(--largeur-contenu);
-}
+
+/* Variante documentaire */
+
 .archive-banner .titre-bandeau {
     display: flex;
     align-items: center;
@@ -353,6 +179,280 @@ footer {
     height: auto;
     flex: 0 0 auto;
 }
+
+/* ==========================================================
+   06. NAVIGATION ET FIL D’ARIANE
+   ========================================================== */
+
+/* Fil d’Ariane */
+
+.fil-ariane {
+    max-width: var(--largeur-contenu);
+    margin: 1rem auto 1.5rem auto;
+    padding: 0 1rem;
+    font-size: 0.9rem;
+    color: var(--texte-secondaire);
+}
+.fil-ariane ol { 
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    list-style: none;
+    margin: 0;
+    padding: 0; }
+
+.fil-ariane li:not(:last-child)::after {
+    content: "/";
+    margin: 0 0.5rem;
+    color: var(--texte-separateur); }
+
+.fil-ariane a {
+    color: var(--texte-fil-ariane);
+    text-decoration: none; }
+
+.fil-ariane a:hover {
+    text-decoration: underline; }
+
+/* Menu d’accès rapide */
+
+.menu-acces-rapide {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+}
+.menu-acces-rapide a {
+    display: block;
+    padding: 0.9rem 1rem;
+    background: var(--fond-navigation);
+    border-left: 4px solid var(--or-accent);
+    border-radius: var(--rayon-moyen);
+    color: var(--bleu-principal);
+    font-weight: 600;
+    text-decoration: none;
+    transition: all var(--transition-courte);
+}
+.menu-acces-rapide a:hover {
+    background: var(--bleu-principal);
+    color: var(--texte-clair);
+    transform: translateX(4px);
+}
+
+/* Retour dans la page */
+
+.retour-haut {
+    margin-bottom: var(--espace-moyen);
+}
+
+.retour-haut a {
+    color: var(--bleu-principal); font-weight: 600;
+}
+
+.retour-haut-page {
+    position: fixed;
+    bottom: var(--espace-moyen);
+    right: var(--espace-moyen);
+
+    background: var(--bleu-principal);
+    color: var(--texte-clair);
+    font-family: var(--police-principale);
+    font-weight: 600;
+    font-size: 0.9rem;
+
+    padding: 10px 18px;
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre-legere);
+
+    text-decoration: none;
+    z-index: 1000;
+
+    transition: background-color var(--transition-courte),
+                transform var(--transition-courte);
+}
+
+.retour-haut-page:hover {
+    background: var(--bleu-survol);
+    color: var(--texte-clair);
+    transform: translateY(-3px);
+}
+
+/* ==========================================================
+   07. BLOCS ET ENCARTS
+   ========================================================== */
+
+/* Sommaire */
+.sommaire a {
+    color: #204060
+}
+
+.sommaire li {
+    margin: .35rem 0
+}
+
+/* Blocs génériques */
+
+.bloc {
+    background: var(--fond-bloc);
+    border: 1px solid var(--bordure-standard);
+    border-radius: var(--rayon);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--ombre-bloc);
+    transition: transform var(--transition-moyenne), box-shadow var(--transition-moyenne);
+}
+
+/* Espacement des paragraphes dans les blocs */
+.bloc p {
+    margin-top: 0;
+    margin-bottom: 0.55rem;
+}
+
+.bloc:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--ombre-forte);
+}
+.bloc h2 {
+    color: var(--bleu-principal);
+    border-bottom: 2px solid var(--fond-secondaire);
+    padding-bottom: 10px;
+}
+
+/* Sous-rubriques */
+
+.sous-rubrique {
+    background: var(--fond-secondaire);
+    border-left: 4px solid var(--bleu-principal);
+    border-radius: var(--rayon);
+    padding: var(--espace-moyen) var(--espace-grand);
+    margin-bottom: var(--espace-grand);
+}
+.sous-rubrique h3 {
+    color: var(--bleu-principal); margin-top: 0;
+}
+
+.sous-rubrique ul { margin-bottom: 0; }
+
+/* Sous-titres des développements généalogiques */
+
+.sous-titre-genealogique {
+    color: var(--bleu-principal);
+    font-family: var(--police-principale);
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.4;
+
+    border-left: 4px solid var(--or-accent);
+    padding-left: 0.85rem;
+
+    margin-top: 2.2rem;
+    margin-bottom: 1rem;
+}
+
+/* Listes de liens */
+
+.liste-liens {
+    background: var(--fond-secondaire);
+    border-left: 4px solid var(--bleu-principal);
+    padding: var(--espace-moyen);
+    border-radius: var(--rayon);
+}
+.liste-liens ul {
+    columns: 2;
+    column-gap: var(--espace-grand);
+    margin: 0;
+    padding-left: var(--espace-moyen);
+    line-height: 1.65;
+    margin-bottom: 0.2rem;
+}
+.liste-liens li {
+    margin-bottom: var(--espace-petit); break-inside: avoid;
+}
+.liste-liens a {
+    transition: color var(--transition-courte);
+}
+
+.liste-liens a:hover {
+    color: var(--or-survol);
+}
+
+/* Synthèses */
+
+.encart-synthese {
+    margin: 2rem 0;
+    padding: 1rem;
+    background: linear-gradient(to right, var(--fond-secondaire), var(--fond-bloc));
+    border-left: 5px solid var(--or-accent);
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre-synthese);
+}
+.encart-synthese > :first-child {
+    margin-top: 0;
+}
+.synthese-titre {
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+    color: var(--bleu-principal);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+/* Encarts de sources */
+
+.encart-sources {
+    margin-top: 1.5rem;
+    padding: 1rem 1.2rem;
+    background: var(--fond-navigation);
+    border-left: 5px solid var(--bleu-principal);
+    border-radius: 0.5rem;
+}
+.encart-sources h3 {
+    margin-top: 0;
+    color: var(--bleu-principal);
+    font-size: 1.05rem;
+}
+.encart-sources ul { margin-bottom: 0; }
+
+/* ==========================================================
+   08. IMAGES, BLASONS ET ILLUSTRATIONS
+   ========================================================== */
+
+/* Blasons */
+
+.blason { float: right; margin-left: 25px; margin-bottom: 15px; max-width: var(--largeur-blason); }
+.titre-blason {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--espace-petit);
+    border-bottom: 2px solid var(--or-accent);
+    padding-bottom: 0.4rem;
+    margin-bottom: 1rem;
+}
+.titre-blason img {
+    width: 36px;
+    height: auto;
+    opacity: 0.95;
+    transition: transform var(--transition-moyenne);
+}
+.titre-blason:hover img { transform: scale(1.1); }
+
+/* Illustrations généalogiques */
+
+.illustration-genealogique {
+    text-align: center;
+}
+
+.illustration-genealogique img {
+    max-width: 70%;
+    height: auto;
+    border-radius: var(--rayon-moyen);
+}
+
+/* ==========================================================
+   09. DOCUMENTS, SOURCES ET TRANSCRIPTIONS
+   ========================================================== */
+
+/* Contenu documentaire */
+
 .archive-content {
     margin-bottom: var(--espace-grand);
 }
@@ -361,7 +461,7 @@ footer {
 }
 .archive-content .archive-section-title {
     color: var(--bleu-principal);
-    border-bottom: 2px solid #d4af37;
+    border-bottom: 2px solid var(--or-accent);
     padding-bottom: 0.4rem;
 }
 .archive-content .archive-indent {
@@ -374,41 +474,139 @@ footer {
     text-decoration: underline;
 }
 .archive-content .nom-highlight {
-    color: var(--separateur);
-    font-weight: 600;
+    color: var(--separateur); font-weight: 600;
 }
 .archive-content table {
     display: block;
     max-width: 100%;
     overflow-x: auto;
 }
+
 .archive-content blockquote {
     margin: 1rem 0;
     padding: 0.75rem 1rem;
     border-left: 4px solid var(--bleu-principal);
     background: var(--fond-secondaire);
 }
-.texte-petit {
-    font-size: 0.9rem;
-    line-height: 1;
-}
 .archive-content .texte-grand {
     font-size: 1.15em;
 }
-@media screen and (max-width: 700px) {
-    .archive-banner .titre-bandeau {
-        gap: var(--espace-petit);
-    }
-    .archive-content table {
-        font-size: 0.9rem;
-    }
+
+/* Sources documentaires */
+
+.source-document {
+    background: var(--fond-secondaire);
+    border-left: 3px solid var(--or-accent);
+    padding: 0.75rem 1rem;
+    margin: 1rem 0 1.5rem;
+    font-size: 0.95rem;
 }
+.source-document p {
+    margin: 0.35rem 0;
+    font-style: italic;
+    font-family: var(--police-document);
+    color: var(--texte-document);
+}
+.source-label {
+    display: block;
+    min-width: auto;
+    margin-bottom: 0.15rem;
+    color: var(--bleu-principal);
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-style: normal;
+}
+
+/* Transcriptions */
+
+.transcription {
+    white-space: pre-wrap;
+    margin-left: 1.5rem;
+    font-size: 0.85rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere
+}
+
+/* Transcriptions repliables */
+
+.transcription-repliable {
+    width: 100%;
+    max-width: 900px;
+    margin: 1.5rem auto;
+    box-sizing: border-box;
+    border: 1px solid var(--bordure-document);
+    border-radius: var(--rayon-moyen);
+    background: var(--fond-transcription);
+    overflow: hidden;
+}
+.transcription-repliable summary {
+    padding: 0.9rem 1.2rem;
+    color: var(--bleu-principal);
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    transition: background-color var(--transition-courte);
+}
+.transcription-repliable summary::-webkit-details-marker { display: none; }
+.transcription-repliable summary::after {
+    content: "▾";
+    float: right;
+    font-size: 1.2rem;
+    transition: transform var(--transition-courte);
+}
+.transcription-repliable summary:hover { background: var(--fond-transcription-survol); }
+.transcription-repliable[open] summary { border-bottom: 1px solid #d8d4ca; }
+.transcription-repliable[open] summary::after { transform: rotate(180deg); }
+.transcription-repliable .texte-acte {
+    padding: 1.25rem;
+    background: var(--fond-bloc);
+    line-height: 1.8;
+}
+.transcription-repliable .texte-acte > :first-child { margin-top: 0; }
+
+/* ==========================================================
+   10. BOUTONS ET ÉLÉMENTS INTERACTIFS
+   ========================================================== */
+
+/* Boutons de navigation */
+
+.bouton-retour {
+    display: inline-block;
+    background: var(--bleu-principal);
+    color: var(--texte-clair);
+    padding: var(--espace-petit) 24px;
+    border-radius: var(--rayon);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color var(--transition-courte);
+}
+.bouton-retour:hover { background: var(--bleu-survol); text-decoration: none; }
+.bouton-synthese {
+    display: inline-block;
+    margin-top: 0.75rem;
+    padding: 0.8rem 1.4rem;
+    background: var(--bleu-principal);
+    color: var(--texte-clair);
+    border-radius: var(--rayon-moyen);
+    font-weight: 600;
+    text-decoration: none;
+    transition: all var(--transition-courte);
+}
+.bouton-synthese:hover {
+    background: var(--bleu-survol);
+    color: var(--texte-clair);
+    transform: translateY(-2px);
+}
+
+/* Pages à venir */
+
 .page-a-venir {
     cursor: help;
     text-decoration: dotted underline;
     position: relative;
 }
-
 .page-a-venir:hover::after {
     content: "Page à venir";
     position: absolute;
@@ -416,110 +614,110 @@ footer {
     top: -2.2em;
     transform: translateX(-50%);
     white-space: nowrap;
-    background: #204060;
-    color: #fff;
+    background: var(--bleu-principal);
+    color: var(--texte-clair);
     padding: 0.3em 0.6em;
-    border-radius: 4px;
+    border-radius: var(--rayon-petit);
     font-size: 0.8rem;
     font-weight: normal;
     z-index: 10;
 }
-.nom-highlight {
-color: #8b2f2f;
-font-weight: bold;
-}
-.source-document {
-    background: #faf9f5;
-    border-left: 3px solid #d4af37;
-    padding: 0.75rem 1rem;
-    margin: 1rem 0 1.5rem;
-    font-size: 0.95rem;
-}
 
-.source-document p {
-    margin: 0.35rem 0;
-    font-style: italic;
-    font-family: Georgia, "Times New Roman", serif;
-    color: #444;
-}
+/* ==========================================================
+   11. PIED DE PAGE
+   ========================================================== */
 
-.source-label {
-    display: block;
-    min-width: auto;
-    margin-bottom: 0.15rem;
-    color: #204060;
-    font-weight: 700;
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    font-style: normal;
-}
-.transcription {
-    white-space: pre-line;
-    margin-left: 1.5rem;
-    font-size: 0.85rem;
-    line-height: 1.25;
-}
-.encart-synthese {
-    margin: 2rem 0;
-    padding: 1rem;
-    background: linear-gradient(to right, #faf9f5, #ffffff);
-    border-left: 5px solid #d4af37;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-}
-.encart-synthese > :first-child {
-    margin-top: 0;
-}
+/* Pied de page et signature */
 
-.synthese-titre {
-    margin-top: 0;
-    margin-bottom: 0.75rem;
-    color: #204060;
-    font-size: 1.2rem;
-    font-weight: 700;
-}
-
-.bouton-synthese {
-    display: inline-block;
-    margin-top: 0.75rem;
-    padding: 0.8rem 1.4rem;
-    background: #204060;
-    color: white;
-    border-radius: 8px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: all 0.2s ease;
-}
-
-.bouton-synthese:hover {
-    background: #2e5f90;
-    color: white;
-    transform: translateY(-2px);
-}
-.illustration-genealogique {
+.pied-page {
+    margin-top: var(--espace-petit);
+    padding-top: var(--espace-petit);
+    border-top: 2px solid var(--fond-secondaire);
     text-align: center;
 }
-
-.illustration-genealogique img {
-    max-width: 70%;
-    height: auto;
-    border-radius: 8px;
+.date-maj {
+    color: var(--texte-secondaire);
+    font-size: 0.95em;
+    margin-bottom: var(--espace-petit);
 }
-.encart-sources {
-    margin-top: 1.5rem;
-    padding: 1rem 1.2rem;
-    background: #f8f8f8;
-    border-left: 5px solid var(--couleur-principale);
-    border-radius: 0.5rem;
+.signature-site {
+    margin-top: var(--espace-moyen);
+    color: var(--texte-discret);
+    font-size: 0.85em;
+    font-style: italic;
 }
 
-.encart-sources h3 {
-    margin-top: 0;
-    color: var(--couleur-principale);
-    font-size: 1.05rem;
+/* ==========================================================
+   12. ACCESSIBILITÉ, MODE SOMBRE ET RESPONSIVE
+   ========================================================== */
+
+/* Navigation au clavier */
+
+a:focus-visible, button:focus-visible, summary:focus-visible {
+    outline: 3px solid var(--bleu-principal);
+    outline-offset: 3px;
+}
+.transcription-repliable summary:focus-visible {
+    outline: 2px solid var(--bleu-principal);
+    outline-offset: -3px;
+}
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
-.encart-sources ul {
-    margin-bottom: 0;
+/* Mode sombre en attente de vérification 
+
+@media (prefers-color-scheme: dark) {
+    body { background: var(--fond-page-sombre); color: #e5e5e5; }
+    .bloc { background: var(--fond-bloc-sombre); }
+    .archive-content blockquote { background: var(--fond-secondaire-sombre); }
+    .liste-liens, .sous-rubrique { background: var(--fond-secondaire-sombre); }
+}
+
+*/ 
+
+/* Écrans intermédiaires */
+
+@media screen and (max-width: 900px) {
+    .menu-acces-rapide { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Petits écrans */
+
+@media screen and (max-width: 700px) {
+    .liste-liens ul { columns: 1; }
+    .menu-acces-rapide { grid-template-columns: 1fr; }
+    .bandeau { height: 240px; padding: var(--espace-moyen); }
+    .titre-bandeau { font-size: 2em; }
+    .sous-titre-bandeau { font-size: 1.1em; }
+    .blason { float: none; display: block; margin: 0 auto var(--espace-moyen) auto; }
+    .archive-banner .titre-bandeau { gap: var(--espace-petit); }
+    .archive-content table { font-size: 0.9rem; }
+}
+@media (max-width: 600px) {
+    .transcription-repliable summary { padding: 0.8rem 1rem; }
+    .transcription-repliable .texte-acte { padding: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
 }

@@ -1,0 +1,293 @@
+/* ==========================================================
+   VILLIERS-FOSSARD - STYLES SPECIFIQUES
+   Compléments à commun.css
+   Palette : Patrimoine normand
+   ========================================================== */
+
+
+/* ==========================================================
+   01. VARIABLES GLOBALES ET IDENTITÉ GRAPHIQUE
+   ========================================================== */
+
+:root {
+
+    /* Couleurs principales */
+    --bleu-principal: #745847;
+    --bleu-survol: #5d4537;
+    --bleu-liens: #745847;
+
+    --or-accent: #A46A4F;
+    --or-survol: #87543D;
+    --rouge-accent: #A46A4F;
+
+    /* Couleurs des textes */
+    --texte-principal: #333333;
+    --texte-secondaire: #625C55;
+    --texte-discret: #77716A;
+    --texte-clair: #ffffff;
+
+    /* Bordures */
+    --bordure-standard: #DED5C9;
+    --bordure-document: #D5C9BA;
+
+    /* Couleurs documentaires */
+    --texte-bandeau: #F4F1E8;
+    --texte-document: #48413A;
+    --texte-fil-ariane: #745847;
+    --texte-separateur: #A89A8C;
+
+    /* Fonds */
+    --fond-page: #FAF7F1;
+    --fond-bloc: #ffffff;
+    --fond-secondaire: #F3EDE4;
+    --fond-navigation: #F5F0E9;
+
+    --fond-transcription: #F4EEE5;
+    --fond-transcription-survol: #E8DED0;
+
+    /* Séparateurs */
+    --separateur: #A46A4F;
+
+}
+
+
+/* ==========================================================
+   02. RÉINITIALISATION ET STYLES GÉNÉRAUX
+   ========================================================== */
+
+/* Styles hérités de commun.css */
+
+
+/* ==========================================================
+   03. TYPOGRAPHIE ET LIENS
+   ========================================================== */
+
+/* Liens dans les textes */
+
+.bloc p a,
+.bloc li a {
+    color: var(--bleu-principal);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--or-accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: color var(--transition-courte),
+                text-decoration-color var(--transition-courte);
+}
+
+/* Liens au survol */
+
+.bloc p a:hover,
+.bloc li a:hover {
+    color: var(--or-survol);
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 2px;
+}
+
+/* Navigation au clavier */
+
+.bloc p a:focus-visible,
+.bloc li a:focus-visible {
+    outline: 2px solid var(--or-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+/* Mise en valeur des noms */
+
+.nom-highlight {
+    color: var(--rouge-accent);
+}
+
+
+/* ==========================================================
+   04. STRUCTURE GÉNÉRALE DES PAGES
+   ========================================================== */
+
+/* Structure héritée de commun.css */
+
+
+/* ==========================================================
+   05. BANDEAUX ET TITRES
+   ========================================================== */
+
+/* Bandeau des pages consacrées à Villiers-Fossard */
+
+.bandeau {
+    background-image:
+        linear-gradient(
+            to right,
+            rgba(35, 28, 22, 0.65),
+            rgba(35, 28, 22, 0.20) 65%,
+            rgba(35, 28, 22, 0.05)
+        ),
+        url("../Images/Villiers_fond_new.jpg");
+
+    background-position: center 45%;
+    background-size: cover;
+}
+
+/* Titres du bandeau */
+
+.titre-bandeau {
+    color: #ffffff;
+}
+
+.sous-titre-bandeau {
+    color: #F4F1E8;
+}
+
+
+/* ==========================================================
+   06. NAVIGATION ET FIL D'ARIANE
+   ========================================================== */
+
+/* Les couleurs sont héritées des variables précédentes */
+
+
+/* ==========================================================
+   07. BLOCS ET ENCARTS
+   ========================================================== */
+
+/* Titres des blocs */
+
+.bloc h2 {
+    color: var(--bleu-principal);
+    border-bottom: 2px solid var(--or-accent);
+}
+
+/* Encarts de synthèse */
+
+.encart-synthese {
+    background: linear-gradient(
+        to right,
+        #F3EDE4,
+        #ffffff
+    );
+
+    border-left: 5px solid var(--or-accent);
+}
+
+/* Titres des synthèses */
+
+.synthese-titre {
+    color: var(--bleu-principal);
+}
+
+/* Liens des sommaires */
+
+.sommaire a {
+    color: var(--bleu-principal);
+}
+
+
+/* ==========================================================
+   08. IMAGES ET ILLUSTRATIONS
+   ========================================================== */
+
+/* Illustration de l'introduction */
+
+.illustration-villiers {
+    float: right;
+    width: 230px;
+    max-width: 35%;
+    height: auto;
+    margin: 0 0 15px 25px;
+    border-radius: var(--rayon-petit);
+    box-shadow: var(--ombre-legere);
+}
+
+/* Titres des blocs Villiers-Fossard */
+
+.titre-villiers {
+    padding-bottom: 0.6rem;
+    margin-bottom: 1.2rem;
+}
+
+/* Illustrations des sous-rubriques patrimoniales */
+
+.illustration-patrimoine {
+    float: right;
+    width: 250px;
+    max-width: 45%;
+    height: auto;
+    margin: 0 0 15px 25px;
+    border-radius: var(--rayon-petit);
+    box-shadow: var(--ombre-legere);
+    transition: transform var(--transition-moyenne);
+}
+
+/* Extraits de presse ancienne */
+
+.illustration-presse {
+    height: 180px;
+    object-fit: cover;
+    object-position: top;
+}
+
+/* Effet discret au survol */
+
+a:hover .illustration-patrimoine {
+    transform: scale(1.02);
+}
+
+/* ==========================================================
+   09. DOCUMENTS, SOURCES ET TRANSCRIPTIONS
+   ========================================================== */
+
+/* Styles hérités de commun.css */
+
+
+/* ==========================================================
+   10. BOUTONS ET ÉLÉMENTS INTERACTIFS
+   ========================================================== */
+
+/* Couleur du texte des boutons */
+
+.bouton-retour,
+.bouton-synthese {
+    color: #ffffff;
+}
+
+.bouton-retour:hover,
+.bouton-synthese:hover {
+    color: #ffffff;
+}
+
+
+/* ==========================================================
+   11. PIED DE PAGE
+   ========================================================== */
+
+/* Styles hérités de commun.css */
+
+
+/* ==========================================================
+   12. ACCESSIBILITÉ, MODE SOMBRE ET RESPONSIVE
+   ========================================================== */
+
+/* Adaptation du cadrage sur petits écrans */
+
+@media screen and (max-width: 700px) {
+
+    .bandeau {
+        background-position: center 45%;
+    }
+
+    .illustration-villiers {
+        float: none;
+        display: block;
+        width: 200px;
+        max-width: 100%;
+        margin: 0 auto 1.5rem;
+    }
+    .illustration-patrimoine {
+        float: none;
+        display: block;
+        width: 100%;
+        max-width: 450px;
+        margin: 0 auto 1.5rem;
+    }
+
+}
